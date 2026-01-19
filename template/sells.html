@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+
+    {% if user.is_authenticated %}
+    <!-- Admin View -->
+    <div class="text-center mb-4">
+        <h2 class="fw-semibold">📊 Total Sales</h2>
+        <p class="text-muted">Overview of all sold items</p>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Food Item</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sell in sells %}
+                <tr>
+                    <td>{{ sell.order_food }}</td>
+                    <td class="fw-bold text-warning">৳ {{ sell.price }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <!-- Customer View -->
+    <div class="text-center mb-4">
+        <h2 class="fw-semibold">🧾 Your Order Summary</h2>
+        <p class="text-muted">Items you have ordered</p>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle shadow-sm">
+            <thead class="table-success">
+                <tr>
+                    <th>Food Item</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for food in order_item %}
+                <tr>
+                    <td>{{ food.name }}</td>
+                    <td class="fw-bold text-success">৳ {{ food.price }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
